@@ -29,6 +29,12 @@ mvnw     text eol=lf
 *.bat    text eol=crlf
 *.cmd    text eol=crlf
 
+# The Maven wrapper ships mvnw.cmd with CRLF, and Dependabot commits it
+# that way on every wrapper update. Keep the bytes as shipped, with no
+# conversion, so clones do not show it as modified and no update has to
+# be renormalized.
+mvnw.cmd -text
+
 # Never line-ending convert binaries.
 *.png    binary
 *.gif    binary
