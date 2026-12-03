@@ -729,6 +729,10 @@ button.eb-danger { color: var(--eb-error-fg); }
    font-weight: 400;
 }
 .eb-app .tabulator .tabulator-tableholder { background: var(--eb-surface); }
+/* Tabulator paints the table behind the rows white. The hover and selected
+   row colors are translucent, so in dark mode that white showed through and
+   left a hovered or selected row nearly white under light text. */
+.eb-app .tabulator .tabulator-tableholder .tabulator-table { background: var(--eb-surface); color: var(--eb-text); }
 .eb-app .tabulator .tabulator-tableholder .tabulator-placeholder span { color: var(--eb-text-2); }
 .eb-app .tabulator-row { background: var(--eb-surface); color: var(--eb-text); border-bottom: 1px solid var(--eb-line); }
 .eb-app .tabulator-row.tabulator-row-even { background: var(--eb-surface-alt); }
