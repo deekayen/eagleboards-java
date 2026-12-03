@@ -130,7 +130,10 @@ public class EagleBoardScheduler {
          // stuck holding the data lock must not keep the program from stopping.
          EventMonitor monitor = runningMonitor;
          if (monitor != null) {
-            Thread closing = new Thread(() -> monitor.logBoards("closing"), "closing-snapshot");
+            Thread closing = new Thread(() -> {
+               monitor.logSnapshot("closing");
+               monitor.logBoards("closing");
+            }, "closing-snapshot");
             closing.setDaemon(true);
             closing.start();
             try {
