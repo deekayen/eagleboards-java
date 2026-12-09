@@ -420,8 +420,12 @@ inherited binary's date, which is provenance, not a version.
 # 2. commit, tag to match, push both
 git commit -am "Release 2026.08.27"
 git tag v2026.08.27
-git push --follow-tags
+git push origin main v2026.08.27
 ```
+
+Name the tag in the push. `git push --follow-tags` sends only annotated tags,
+and `git tag v2026.08.27` makes a lightweight one, so that push leaves the tag
+behind and no release is built.
 
 Pushing the tag runs `.github/workflows/release.yml`, which builds the shaded
 jar, refuses to publish if the artifact contains a secret or participant data,
